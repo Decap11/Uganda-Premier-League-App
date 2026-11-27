@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#092647">
+    <meta name="description" content="Administration workspace concept for UPL Digital.">
+    <title>Admin dashboard | UPL Digital</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">UPL</span>
+          <span><strong>UPL Digital</strong><small>ADMIN WORKSPACE</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Administration">
+          <button class="side-link is-active" type="button" data-page="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+          <span class="nav-group-label">COMPETITION</span>
+          <button class="side-link" type="button" data-page="seasons"><span class="nav-icon">◷</span>Seasons</button>
+          <button class="side-link" type="button" data-page="clubs"><span class="nav-icon">♧</span>Clubs &amp; teams</button>
+          <button class="side-link" type="button" data-page="players"><span class="nav-icon">♙</span>Players &amp; careers</button>
+          <button class="side-link" type="button" data-page="fixtures"><span class="nav-icon">▦</span>Fixtures &amp; results</button>
+          <button class="side-link" type="button" data-page="news"><span class="nav-icon">▤</span>News &amp; media</button>
+          <span class="nav-group-label">CLUB PORTAL</span>
+          <button class="side-link" type="button" data-page="submissions"><span class="nav-icon">⇧</span>Club submissions<span class="nav-count" id="submission-count">0</span></button>
+          <span class="nav-group-label">OPERATIONS</span>
+          <button class="side-link" type="button" data-page="review"><span class="nav-icon">✓</span>Data review<span class="nav-count" id="review-count">3</span></button>
+          <button class="side-link" type="button" data-page="users"><span class="nav-icon">♧</span>Users &amp; roles</button>
+          <button class="side-link" type="button" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="admin-profile">
+            <span class="profile-avatar">AD</span>
+            <span><strong>League Admin</strong><small>Administrator</small></span>
+            <span class="online-dot" aria-label="Online"></span>
+          </div>
+          <a class="back-link" href="index.html"><span aria-hidden="true">↗</span> Open fan app</a>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <button class="mobile-menu" type="button" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div class="breadcrumbs"><span>UPL Digital</span><span class="crumb-divider">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="demo-pill"><span></span> DEMO WORKSPACE</span>
+            <button class="top-icon" type="button" aria-label="Notifications" data-action="notifications">♧<i></i></button>
+            <span class="top-avatar" title="League Admin">AD</span>
+          </div>
+        </header>
+        <main class="main-content" id="main-content" tabindex="-1"></main>
+      </div>
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    </div>
+
+    <dialog class="modal" id="entry-modal" aria-labelledby="modal-title">
+      <form class="modal-card" id="entry-form">
+        <div class="modal-heading">
+          <div><p class="eyebrow" id="modal-eyebrow">ADMINISTRATION</p><h2 id="modal-title">Add record</h2></div>
+          <button class="modal-close" type="button" id="modal-close" aria-label="Close dialog">×</button>
+        </div>
+        <p class="modal-note">Demo only: changes stay in this browser session and are not published or saved to a server.</p>
+        <div class="form-grid" id="form-fields"></div>
+        <div class="form-error" id="form-error" role="alert"></div>
+        <div class="modal-actions">
+          <button class="button button-quiet" type="button" id="cancel-button">Cancel</button>
+          <button class="button button-primary" type="submit" id="submit-button">Save record</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

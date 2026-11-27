@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#092647">
+    <meta name="description" content="A matchday-ready Uganda Premier League digital experience concept.">
+    <title>Stats &amp; Analytics | UPL Digital</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="#" aria-label="UPL Digital home">
+            <span class="brand-mark" aria-hidden="true">UPL</span>
+            <span class="brand-copy">
+              <span class="brand-name">UPL Digital</span>
+              <span class="brand-caption">Ugandan football</span>
+            </span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main navigation">
+            <button class="nav-link" type="button" data-nav="Home">Home</button>
+            <button class="nav-link" type="button" data-nav="Fixtures">Fixtures</button>
+            <button class="nav-link" type="button" data-nav="Table">Table</button>
+            <button class="nav-link" type="button" data-nav="Clubs">Clubs</button>
+            <button class="nav-link" type="button" data-nav="News">News</button>
+            <button class="nav-link" type="button" aria-current="page" data-nav="Stats">Stats</button>
+            <a class="nav-link" href="admin.html">Admin</a>
+          </nav>
+          <div class="top-actions">
+            <label class="sr-only" for="season">Select season</label>
+            <select class="season-select" id="season" aria-label="Select season">
+              <option>2025/26 Season</option>
+              <option>2024/25 Season</option>
+              <option>All seasons</option>
+            </select>
+            <button class="icon-button" type="button" aria-label="Search" data-nav="Search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="fixture-page" id="fixture-page" hidden>
+        <section class="fixture-toolbar" aria-label="Matchday selection">
+          <div class="matchday-heading">
+            <button class="round-control" type="button" aria-label="Previous matchday" data-matchday-step="-1">‹</button>
+            <div class="matchday-copy">
+              <div class="matchday-title-line"><h1>MATCHDAY <span id="matchday-number">21</span></h1><span>OF 30</span></div>
+              <p id="matchday-dates">Fri 21 Feb — Sun 23 Feb 2025</p>
+            </div>
+            <button class="round-control" type="button" aria-label="Next matchday" data-matchday-step="1">›</button>
+          </div>
+          <label class="club-filter">
+            <span aria-hidden="true">☷</span>
+            <span class="sr-only">Filter fixtures by club</span>
+            <select id="club-filter">
+              <option value="all">All Clubs</option>
+              <option>SC Villa</option>
+              <option>Vipers SC</option>
+              <option>KCCA FC</option>
+              <option>Express FC</option>
+              <option>BUL FC</option>
+              <option>Kitara FC</option>
+              <option>URA FC</option>
+              <option>Maroons</option>
+            </select>
+          </label>
+        </section>
+
+        <div class="fixture-days" role="group" aria-label="Select matchday date">
+          <button type="button" data-fixture-day="yesterday" aria-pressed="false">Yesterday <span>(20 Feb)</span></button>
+          <button class="is-active" type="button" data-fixture-day="today" aria-pressed="true"><i></i> TODAY (LIVE)</button>
+          <button type="button" data-fixture-day="tomorrow" aria-pressed="false">Tomorrow <span>(22 Feb)</span></button>
+        </div>
+
+        <section class="live-pulse" id="live-pulse" aria-labelledby="live-pulse-title">
+          <div class="fixture-section-heading">
+            <h2 id="live-pulse-title"><span class="live-indicator"></span> LIVE MATCHDAY PULSE</h2>
+            <button class="broadcast-link" type="button" data-fixture-action="broadcast">StarTimes TV</button>
+          </div>
+          <article class="live-match">
+            <div class="live-match-top">
+              <span class="live-clock"><i></i> LIVE • 78′</span>
+              <span class="live-venue">♧ St. Mary's Stadium, Kitende</span>
+            </div>
+            <div class="live-scoreline">
+              <div class="live-team">
+                <span class="club-crest crest-scv" aria-hidden="true">SCV</span>
+                <strong>SC Villa</strong>
+              </div>
+              <div class="score-block"><strong>2 - 1</strong><span>2ND HALF</span></div>
+              <div class="live-team">
+                <span class="club-crest crest-vipers" aria-hidden="true">VIP</span>
+                <strong>Vipers SC</strong>
+              </div>
+            </div>
+            <div class="live-events">
+              <span>⚽ Sample scorer 34′</span><span class="event-right">Sample scorer 19′ ⚽</span>
+              <span>⚽ Sample scorer 61′</span><span class="event-right card-event">▢ Sample player 72′</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="fixture-list-section" aria-labelledby="fixture-list-title">
+          <div class="fixture-list-heading">
+            <h2 id="fixture-list-title">SATURDAY 22<br>FEBRUARY</h2>
+            <span class="match-count" id="match-count">3 Matches</span>
+          </div>
+          <div class="fixture-list" id="fixture-list">
+            <article class="fixture-card" data-home="KCCA FC" data-away="Express FC">
+              <div class="fixture-card-tags">
+                <span class="match-tag derby-tag">♨ THE KAMPALA DERBY</span>
+                <span class="match-tag tv-tag">▣ FUFA TV / Sanyuka Prime</span>
+              </div>
+              <div class="fixture-teams">
+                <div class="fixture-team fixture-team--home"><span class="club-crest crest-kcca" aria-hidden="true">KCC</span><strong>KCCA FC</strong></div>
+                <span class="kickoff">16:00</span>
+                <div class="fixture-team fixture-team--away"><strong>Express FC</strong><span class="club-crest crest-express" aria-hidden="true">EX</span></div>
+              </div>
+              <div class="fixture-card-footer"><span class="stadium">♧ MTN Omondi Stadium, Lugogo</span><button type="button" data-preview-match="KCCA FC vs Express FC">Preview <span aria-hidden="true">›</span></button></div>
+            </article>
+            <article class="fixture-card" data-home="BUL FC" data-away="Kitara FC">
+              <div class="fixture-card-tags">
+                <span class="match-tag derby-tag">♨ EASTERN DERBY</span>
+                <span class="match-tag tv-tag">▣ Sanyuka Prime</span>
+              </div>
+              <div class="fixture-teams">
+                <div class="fixture-team fixture-team--home"><span class="club-crest crest-bul" aria-hidden="true">BUL</span><strong>BUL FC</strong></div>
+                <span class="kickoff">16:00</span>
+                <div class="fixture-team fixture-team--away"><strong>Kitara FC</strong><span class="club-crest crest-kitara" aria-hidden="true">KIT</span></div>
+              </div>
+              <div class="fixture-card-footer"><span class="stadium">♧ FUFA Technical Center, Njeru</span><button type="button" data-preview-match="BUL FC vs Kitara FC">Preview <span aria-hidden="true">›</span></button></div>
+            </article>
+            <article class="fixture-card" data-home="URA FC" data-away="Maroons">
+              <div class="fixture-card-tags">
+                <span class="match-tag derby-tag">♨ EASTERN DERBY</span>
+                <span class="match-tag tv-tag">▣ Sanyuka Prime</span>
+              </div>
+              <div class="fixture-teams">
+                <div class="fixture-team fixture-team--home"><span class="club-crest crest-ura" aria-hidden="true">URA</span><strong>URA FC</strong></div>
+                <span class="kickoff">16:00</span>
+                <div class="fixture-team fixture-team--away"><strong>Maroons</strong><span class="club-crest crest-maroons" aria-hidden="true">MAR</span></div>
+              </div>
+              <div class="fixture-card-footer"><span class="stadium">♧ Hamz Stadium, Nakivubo</span><button type="button" data-preview-match="URA FC vs Maroons">Preview <span aria-hidden="true">›</span></button></div>
+            </article>
+            <p class="fixture-empty" id="fixture-empty" hidden>No sample fixtures are listed for this club.</p>
+          </div>
+        </section>
+        <p class="fixture-demo-note">Illustrative fixture layout · Sample clubs, scores, times and match details only. Not official or live data.</p>
+      </main>
+
+      <main class="standings-page" id="standings-page" hidden>
+        <section class="standings-toolbar" aria-label="Standings season and status">
+          <button class="standings-season" type="button" data-action="standings-season">2024/25 Season <span aria-hidden="true">⌄</span></button>
+          <span class="table-status"><i aria-hidden="true"></i> SAMPLE STANDINGS</span>
+        </section>
+
+        <div class="standings-tabs" role="group" aria-label="Standings view">
+          <button type="button" class="standings-tab is-active" data-table-mode="full" aria-pressed="true">Full Table</button>
+          <button type="button" class="standings-tab" data-table-mode="home" aria-pressed="false">Home</button>
+          <button type="button" class="standings-tab" data-table-mode="away" aria-pressed="false">Away</button>
+          <button type="button" class="standings-tab" data-table-mode="form" aria-pressed="false">Form Guide</button>
+        </div>
+
+        <section class="qualification-legend" aria-label="Illustrative table markers">
+          <span><i class="legend-champions"></i>CAF Champions League</span>
+          <span><i class="legend-confederation"></i>CAF Confederation Cup</span>
+          <span><i class="legend-relegation"></i>Relegation zone</span>
+        </section>
+
+        <section class="followed-club" aria-label="Followed club">
+          <div class="followed-club-icon" aria-hidden="true">★</div>
+          <div class="followed-club-copy">
+            <strong>Your Followed Club</strong>
+            <span>SC Villa · 2nd place · 2 sample points behind</span>
+          </div>
+          <button type="button" data-action="follow-club">View</button>
+        </section>
+
+        <section class="standings-panel" aria-label="League standings">
+          <div class="standings-table" id="standings-table" data-mode="full" role="table" aria-label="Sample Uganda Premier League standings">
+            <div class="standings-header" role="row">
+              <span role="columnheader" class="stand-pos">Pos</span>
+              <span role="columnheader" class="stand-club">Club</span>
+              <span role="columnheader" class="stand-played">Pl</span>
+              <span role="columnheader" class="stand-difference">GD</span>
+              <span role="columnheader" class="stand-points">Pts</span>
+              <span role="columnheader" class="stand-form">Form</span>
+            </div>
+            <div id="standings-rows" role="rowgroup"></div>
+          </div>
+          <button class="expand-standings" type="button" data-action="expand-standings" aria-expanded="false">
+            <span>View Full 16-Team Table</span><span class="expand-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <p class="standings-disclaimer">Illustrative standings from the supplied design. No official or live statistics are represented; the bottom six rows are placeholders pending verified data.</p>
+        </section>
+
+        <section class="golden-boot" aria-labelledby="golden-boot-title">
+          <div class="golden-boot-heading">
+            <div>
+              <p>SCORING SNAPSHOT · DEMO</p>
+              <h2 id="golden-boot-title">Golden Boot Race</h2>
+              <span>Sample 2024/25 figures · verify before publishing</span>
+            </div>
+            <span class="golden-boot-trophy" aria-hidden="true">★</span>
+          </div>
+          <div class="scorer-cards">
+            <article class="scorer-card"><span class="scorer-rank">1</span><strong>14</strong><span>Ssekiganda</span><small>SC Villa</small></article>
+            <article class="scorer-card"><span class="scorer-rank">2</span><strong>12</strong><span>Karisa</span><small>Vipers SC</small></article>
+            <article class="scorer-card"><span class="scorer-rank">3</span><strong>11</strong><span>Shaban</span><small>KCCA FC</small></article>
+          </div>
+        </section>
+      </main>
+
+      <main id="stats-page">
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Numbers behind the game</p>
+            <h1 id="page-title">Stats &amp; analytics</h1>
+            <p class="intro-copy">Explore the people and performances shaping the season. Clear football data, built for every supporter.</p>
+          </div>
+          <div class="data-note">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.2 17 5v4.7c0 4.1-2.8 6.7-7 8.1-4.2-1.4-7-4-7-8.1V5l7-2.8Z" stroke="currentColor" stroke-width="1.6"/><path d="m7.1 9.8 1.9 1.9 4-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Demo concept · Sample data
+          </div>
+        </section>
+
+        <div class="section-tabs" role="group" aria-label="Statistics section">
+          <button class="section-tab" type="button" data-scope="Players" aria-pressed="true">Players</button>
+          <button class="section-tab" type="button" data-scope="Teams" aria-pressed="false">Teams</button>
+          <button class="section-tab" type="button" data-scope="Discipline" aria-pressed="false">Discipline</button>
+        </div>
+
+        <section aria-label="Leaderboard filters">
+          <div class="stats-toolbar">
+            <div class="stat-filters" role="group" aria-label="Choose a statistic">
+              <button class="filter-button" type="button" data-stat="goals" aria-pressed="true">Goals</button>
+              <button class="filter-button" type="button" data-stat="assists" aria-pressed="false">Assists</button>
+              <button class="filter-button" type="button" data-stat="cleanSheets" aria-pressed="false">Clean sheets</button>
+              <button class="filter-button" type="button" data-stat="yellowCards" aria-pressed="false">Yellow cards</button>
+            </div>
+            <div class="updated"><span class="updated-dot" aria-hidden="true"></span>Sample preview · Not live data</div>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel" aria-labelledby="leaderboard-title">
+            <div class="panel-heading">
+              <div>
+                <h2 class="panel-title" id="leaderboard-title">Top performers</h2>
+                <p class="panel-subtitle" id="leaderboard-subtitle">Players · Goals</p>
+              </div>
+              <button class="text-link" type="button" data-nav="Full leaderboard">Full leaderboard <span aria-hidden="true">→</span></button>
+            </div>
+            <article class="leader-card" aria-label="Top ranked sample player">
+              <div class="leader-content">
+                <span class="avatar" id="leader-avatar" aria-hidden="true">P1</span>
+                <div class="player-meta">
+                  <span class="leader-tag" id="leader-tag">★ Goals leader</span>
+                  <h3 class="leader-name" id="leader-name">Sample Player 01</h3>
+                  <p class="leader-detail" id="leader-detail">Club A · Forward</p>
+                </div>
+              </div>
+              <div class="leader-score">
+                <span class="rank-label">#1 rank</span>
+                <span class="score-value" id="leader-value">14</span>
+                <span class="score-label" id="leader-unit">Goals</span>
+              </div>
+            </article>
+            <div class="leader-list" id="leader-list" aria-live="polite"></div>
+            <p class="panel-footnote">Illustrative sample content for this design concept. No official records, player images, or live statistics are represented.</p>
+          </section>
+
+          <aside class="side-column" aria-label="Season overview">
+            <section class="panel quick-panel" aria-labelledby="overview-title">
+              <div class="panel-heading">
+                <div>
+                  <h2 class="panel-title" id="overview-title">Season snapshot</h2>
+                  <p class="panel-subtitle">A quick look at the numbers</p>
+                </div>
+              </div>
+              <div class="quick-stats">
+                <div class="quick-stat">
+                  <div class="quick-stat-label"><span class="stat-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 3.8 4 4 4-3M3.3 10.5l5 1.1 1.3 5.2m11-6.3-5 1.1-1.3 5.2m-6.4 3.6 4.1-3.1 4.1 3.1" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Matches</div>
+                  <p class="quick-stat-value">—</p>
+                </div>
+                <div class="quick-stat">
+                  <div class="quick-stat-label"><span class="stat-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 19V9m8 10V4m8 15v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Goals</div>
+                  <p class="quick-stat-value">—</p>
+                </div>
+                <div class="quick-stat">
+                  <div class="quick-stat-label"><span class="stat-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Avg. goals</div>
+                  <p class="quick-stat-value">—</p>
+                </div>
+                <div class="quick-stat">
+                  <div class="quick-stat-label"><span class="stat-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8h14M5 16h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Clubs</div>
+                  <p class="quick-stat-value">—</p>
+                </div>
+              </div>
+            </section>
+            <section class="panel season-card" aria-labelledby="season-progress-title">
+              <div class="season-top">
+                <div>
+                  <p class="season-overline">Competition overview</p>
+                  <h2 class="sr-only" id="season-progress-title">Season progress</h2>
+                </div>
+                <span class="season-chip">DEMO VIEW</span>
+              </div>
+              <p class="season-number">Season data</p>
+              <p class="season-caption">Official statistics will appear here when verified data is available.</p>
+              <div class="season-bar" role="img" aria-label="Season progress not yet available"><span style="width: 18%; background: #9aa8b8;"></span></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <main class="news-page" id="news-page" hidden>
+        <section class="radio-banner" aria-label="UPL Radio preview">
+          <span class="radio-live"><i></i> UPL RADIO LIVE</span>
+          <span class="radio-copy"><small>Matchday special</small><strong>Derby day atmosphere &amp; pre-match</strong></span>
+          <button class="radio-play" type="button" data-action="radio">▶ <span>Listen in</span></button>
+        </section>
+
+        <div class="news-filters" role="group" aria-label="Filter news">
+          <button class="news-filter is-active" type="button" data-news-filter="All news" aria-pressed="true">All news</button>
+          <button class="news-filter" type="button" data-news-filter="Match reports" aria-pressed="false">Match reports</button>
+          <button class="news-filter" type="button" data-news-filter="Transfers" aria-pressed="false">Transfers</button>
+          <button class="news-filter" type="button" data-news-filter="Interviews" aria-pressed="false">Interviews</button>
+          <button class="news-filter" type="button" data-news-filter="Analysis" aria-pressed="false">Analysis</button>
+        </div>
+
+        <article class="featured-story" id="featured-story" tabindex="0" aria-label="Featured sample story; open article preview">
+          <div class="story-art story-art--hero" role="img" aria-label="Illustrated football matchday scene">
+            <span class="art-light art-light--one"></span><span class="art-light art-light--two"></span>
+            <span class="art-stand"></span><span class="art-player art-player--one"></span><span class="art-player art-player--two"></span><span class="art-ball"></span>
+          </div>
+          <div class="featured-shade"></div>
+          <div class="featured-top">
+            <span class="story-category" id="featured-category">MATCH PREVIEW</span>
+            <span class="story-source">DEMO STORY</span>
+            <div class="story-tools">
+              <button class="story-tool" type="button" aria-label="Bookmark featured story" data-bookmark="featured">♧</button>
+              <button class="story-tool" type="button" aria-label="Share featured story" data-share="featured">↗</button>
+            </div>
+          </div>
+          <div class="featured-content">
+            <h1 id="featured-title">The lights are on: a big matchday is coming</h1>
+            <p id="featured-summary">The build-up, the supporters and the moments to watch as two rivals prepare for a meeting under the lights.</p>
+            <div class="featured-footer"><span>Sample editorial · 4 min read · <b>UPL Digital</b></span><span class="story-arrow" aria-hidden="true">→</span></div>
+          </div>
+        </article>
+
+        <section class="highlights-section" aria-labelledby="highlights-title">
+          <div class="news-section-heading">
+            <h2 id="highlights-title"><span class="heading-play">▶</span> Trending highlights</h2>
+            <button type="button" class="view-all" data-action="highlights">View all <span aria-hidden="true">›</span></button>
+          </div>
+          <div class="highlight-rail">
+            <article class="highlight-card">
+              <button class="highlight-image highlight-image--pitch" type="button" aria-label="Play sample matchday highlights" data-action="highlight-play">
+                <span class="mini-tag">MATCHDAY MOMENTS</span><span class="play-button">▶</span><span class="video-time">02:45</span>
+              </button>
+              <div class="highlight-copy"><h3>Top moments from a sample matchday</h3><p>◉ 1.4k views <span>Demo video</span></p></div>
+            </article>
+            <article class="highlight-card">
+              <button class="highlight-image highlight-image--press" type="button" aria-label="Play sample press room video" data-action="highlight-play">
+                <span class="mini-tag">PRESS ROOM</span><span class="play-button">▶</span><span class="video-time">01:58</span>
+              </button>
+              <div class="highlight-copy"><h3>Inside the matchday press room</h3><p>◉ 920 views <span>Demo video</span></p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="fan-poll" aria-labelledby="poll-title">
+          <div class="poll-top"><span class="poll-icon">★</span><span class="poll-label">Fan choice · demo poll</span><span class="poll-closes">Illustrative results</span></div>
+          <h2 id="poll-title">Who gets your sample goal of the month vote?</h2>
+          <p>Pick a demo option below. This preview does not record or submit a real vote.</p>
+          <div class="poll-options" role="group" aria-label="Choose a poll option">
+            <button class="poll-option is-selected" type="button" data-poll-option="Player A" aria-pressed="true"><span class="poll-rank">1</span><span>Player A <small>(Club A)</small></span><strong>62%</strong></button>
+            <button class="poll-option" type="button" data-poll-option="Player B" aria-pressed="false"><span class="poll-rank">2</span><span>Player B <small>(Club B)</small></span><strong>24%</strong></button>
+            <button class="poll-option" type="button" data-poll-option="Player C" aria-pressed="false"><span class="poll-rank">3</span><span>Player C <small>(Club C)</small></span><strong>14%</strong></button>
+          </div>
+          <button class="poll-vote" type="button" data-action="vote">Choose a demo option <span aria-hidden="true">↗</span></button>
+        </section>
+
+        <section class="latest-section" aria-labelledby="latest-title">
+          <div class="news-section-heading">
+            <h2 id="latest-title"><span class="latest-marker"></span> Latest news</h2>
+            <span class="latest-meta">Matchweek updates · Demo</span>
+          </div>
+          <div class="latest-list" id="latest-list" aria-live="polite"></div>
+        </section>
+
+        <form class="newsletter" id="newsletter-form">
+          <div class="newsletter-icon" aria-hidden="true">✉</div>
+          <div class="newsletter-copy"><h2>UPL Matchday Dispatch</h2><p>Get official team sheets, breaking transfer scoops, and weekly digests straight to your inbox.</p></div>
+          <label class="sr-only" for="newsletter-email">Your email address</label>
+          <div class="newsletter-entry"><input id="newsletter-email" type="email" placeholder="Enter your email address" required><button type="submit">Join</button></div>
+          <small class="newsletter-note">Demo form only · no email is stored or sent.</small>
+        </form>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Mobile navigation">
+        <button class="bottom-link" type="button" data-nav="Fixtures">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 3.8 4 4 4-3M3.3 10.5l5 1.1 1.3 5.2m11-6.3-5 1.1-1.3 5.2m-6.4 3.6 4.1-3.1 4.1 3.1" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span>Fixtures</span>
+        </button>
+        <button class="bottom-link" type="button" data-nav="Table">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V10h4v10H4Zm6 0V4h4v16h-4Zm6 0v-7h4v7h-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>Table</span>
+        </button>
+        <button class="bottom-link" type="button" data-nav="News">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16M8 5v4m4-4v4m4-4v4M8 13h8m-8 3h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>News</span>
+        </button>
+        <button class="bottom-link" type="button" data-nav="Stats" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V11m5 9V5m5 15v-7m5 7V8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span>Stats</span>
+        </button>
+        <button class="bottom-link" type="button" data-nav="More">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>More</span>
+        </button>
+      </nav>
+      <dialog class="article-dialog" id="article-dialog" aria-labelledby="dialog-title">
+        <article class="article-preview">
+          <button class="dialog-close" type="button" aria-label="Close article preview">×</button>
+          <span class="story-category" id="dialog-category">SAMPLE STORY</span>
+          <h2 id="dialog-title"></h2>
+          <p class="dialog-meta">UPL Digital · Demo editorial · Not official news</p>
+          <p id="dialog-body"></p>
+          <button class="button button-primary" type="button" data-share="dialog">Share preview <span aria-hidden="true">↗</span></button>
+        </article>
+      </dialog>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
